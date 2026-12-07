@@ -1,6 +1,6 @@
 # 🚀 Missão - Plataforma Completa de Gestão Ministerial e Campanhas Evangelísticas
 
-[![Versão](https://img.shields.io/badge/versão-2.4.3-blue.svg)](https://github.com/)
+[![Versão](https://img.shields.io/badge/versão-2.4.5-blue.svg)](https://github.com/)
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
 [![PWA Ready](https://img.shields.io/badge/PWA-100%25_Offline-success.svg)](https://web.dev/progressive-web-apps/)
 [![Gráfica Integrada](https://img.shields.io/badge/Gráfica-Integrada-purple.svg)](#-gráfica-própria-integrada-certificados-e-cartões)
@@ -37,6 +37,8 @@ Projetado para atender desde congregações locais até grandes coordenações e
 - [📺 Auditório, Gamificação e Modo Telão](#-auditório-gamificação-e-modo-telão)
 - [📊 Central de Relatórios e Inteligência Espiritual (+24 Modelos)](#-central-de-relatórios-e-inteligência-espiritual-24-modelos-oficiais)
 - [📈 Painéis de Controle e BI em Tempo Real (Dashboards)](#-painéis-de-controle-e-bi-em-tempo-real-dashboards)
+- [🔔 Central de Notificações Inteligentes & Canais Externos](#-central-de-notificações-inteligentes--canais-externos)
+- [💳 Autoatendimento de Assinatura, Upgrade Pró-Rata & Pix](#-autoatendimento-de-assinatura-upgrade-pró-rata--pix)
 - [🛡️ Hierarquia de Acessos, Permissões e Segurança](#️-hierarquia-de-acessos-permissões-e-segurança)
 - [🌐 Tecnologia PWA & Infraestrutura em Nuvem](#-tecnologia-pwa--infraestrutura-em-nuvem)
 - [🌐 Site Oficial, Planos e Demonstração](#-site-oficial-planos-e-demonstração)
@@ -217,6 +219,27 @@ Ao acessar o sistema, a liderança tem acesso instantâneo aos números vitais d
 
 ---
 
+## 🔔 Central de Notificações Inteligentes & Canais Externos
+
+O sistema conta com um ecossistema completo de alertas em tempo real para manter liderança, secretaria e missionários sempre informados:
+
+* **Sininho Interativo em Tempo Real:** Hub de notificações no cabeçalho com alertas direcionados para duplas missionárias, encerramento/vencimento de campanhas, régua de licenças e solicitações de renovação.
+* **Notificações Externas Multi-Canal:**
+  * **E-mail Transacional (PHPMailer / SMTP) com Fila Resiliente:** Envio automático de credenciais de acesso (boas-vindas e recuperação), avisos de conta e notificações de licença com reenvio automático em caso de oscilação.
+  * **Telegram Bot & WhatsApp Manual:** Alertas instantâneos de comprovantes e contingência de atendimento com mensagens prontas.
+
+---
+
+## 💳 Autoatendimento de Assinatura, Upgrade Pró-Rata & Pix
+
+A gestão da assinatura do cliente é transparente, automatizada e livre de atritos diretamente na área **Minha Assinatura**:
+
+* **Renovação e Upgrade em 4 Etapas:** Escolha de plano, conferência transparente, seleção da forma de pagamento e pagamento instantâneo.
+* **Motor de Crédito Pró-Rata:** Ao fazer upgrade para um plano superior com assinatura vigente, o sistema calcula automaticamente o saldo restante do plano atual e abate do valor final.
+* **QR Code Pix & Comprovante Seguro:** Geração automática de código Pix Copia e Cola + QR Code na tela, envio de comprovante protegido por token criptográfico (sem expor arquivos no disco) e histórico unificado de pedidos e licenças.
+
+---
+
 ## 🛡️ Hierarquia de Acessos, Permissões e Segurança
 
 Para proteger a integridade e privacidade das informações dos membros e participantes, o sistema opera sob rigoroso controle de papéis:
@@ -229,11 +252,12 @@ Para proteger a integridade e privacidade das informações dos membros e partic
 | **🎯 Missionário / Voluntário de Campo** | Acesso restrito ao aplicativo de visitas no celular: consulta sua própria carteira de alunos, forma duplas missionárias e registra lições bíblicas. |
 | **📺 Sonoplastia & Mídia** | Perfil exclusivo para a equipe de som e projeção da igreja. Acessa diretamente o Modo Telão (placar animado e sorteador), sem visualizar cadastros ou relatórios da secretaria. |
 
-### Medidas de Segurança Integradas:
+### Medidas de Segurança & Experiência Integrada:
+* **Perfil Próprio & Tema Claro/Escuro (Light & Dark Mode):** Área dedicada para cada usuário atualizar seus dados e senha, com alternância fluida de tema claro e escuro adaptativa em todo o sistema.
 * **Isolamento Completo entre Campanhas:** Dados e participantes de uma campanha não interferem em outras.
 * **Sensor de Ação e Bloqueio de Sessão:** Impede gravações de dados caso a campanha tenha sido encerrada ou a sessão tenha expirado.
 * **Proteção Contra Injeção SQL & CSRF:** Todas as operações de banco utilizam PDO parametrizado e tokens de validação.
-* **Backup Completo em 1 Clique:** Ferramenta administrativa para exportação e restauração completa da base de dados instantaneamente.
+* **Backup Completo, Automático & Parcial Blindado:** Exportação e restauração completa da base de dados em 1 clique, agendamento automático periódico com retenção configurável e backups parciais blindados por módulo.
 
 ---
 
@@ -241,6 +265,7 @@ Para proteger a integridade e privacidade das informações dos membros e partic
 
 * **100% em Nuvem:** A liderança, pastores e secretárias acessam o sistema diretamente pelos navegadores modernos (Google Chrome, Microsoft Edge, Mozilla Firefox, Safari) em computadores, notebooks ou tablets, sem precisar instalar nada no computador.
 * **PWA Instalável no Celular:** Os voluntários usam o aplicativo com tecnologia de ponta PWA, permitindo armazenamento local de dados para funcionamento sem conexão.
+* **Automação, Manutenção & SEO Técnico:** Motor de tarefas agendadas (Cron com Lote Inteligente), rotinas automáticas de limpeza/manutenção do banco, gestão financeira SaaS com auditoria de caixa e vitrine pública otimizada com SSR, `sitemap.xml` dinâmico, `robots.txt` e Schema.org (`JSON-LD`).
 * **Compatibilidade Laragon & Produção:** Estruturado e testado para rodar com alta estabilidade em servidores Linux/Apache ou em ambientes de desenvolvimento local baseados no Laragon (PHP 8.2+ e MySQL).
 
 ---
